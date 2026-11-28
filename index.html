@@ -24,14 +24,38 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <!-- Fixed AutoCAD Model-Space Coordinate Grid -->
     <div class="cad-grid-bg" aria-hidden="true"></div>
+
+    <!-- Pinned Full-Bleed Studio Video Backdrop Stage (blurs & scales smoothly as sections glide over) -->
+    <div class="portrait-stage" id="portrait-stage" aria-hidden="true">
+      <div class="stage-glow"></div>
+      <video
+        id="hero-reel-video"
+        class="stage-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="/assets/aistudio/1772464850377__3__b2ae9328.png"
+        data-fallback-src="public/assets/aistudio/Man_working_at_desk_e21719df_2e048daf.mp4"
+      >
+        <source src="/assets/aistudio/Man_working_at_desk_e21719df_2e048daf.mp4" type="video/mp4" />
+      </video>
+      <div class="stage-scrim"></div>
+    </div>
+
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- 1. Top Navbar -->
     <header class="site-header" id="top">
       <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
       <div class="container header-inner">
-        <a href="#top" class="brand-wordmark">Abdullah Nadeem</a>
+        <a href="#top" class="brand-wordmark">
+          <span class="brand-mark" aria-hidden="true"></span>
+          Abdullah Nadeem
+        </a>
 
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
           <a href="#work" class="nav-link">Work</a>
@@ -40,7 +64,15 @@
         </nav>
 
         <div class="header-actions">
-          <a href="#contact" class="btn btn-primary btn-sm header-cta">Work With Me</a>
+          <a href="#contact" class="btn btn-primary btn-sm header-cta">
+            <span>Work With Me</span>
+            <span class="btn-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
           <button
             type="button"
             class="menu-toggle"
@@ -69,398 +101,511 @@
     </header>
 
     <main id="main-content">
-      <!-- 2. Hero Section -->
-      <section class="hero-section">
-        <div class="container">
-          <div class="hero-split">
-            <div class="hero-copy" data-reveal="up">
-              <p class="eyebrow">AutoCAD 3D &amp; AI Drafting Workflow</p>
+      <!-- 2. Hero Section (Framed over pinned portrait stage + bottom glass dock) -->
+      <section class="hero-section" id="hero">
+        <div class="container hero-container">
+          <div class="hero-stage-grid">
+            <div class="hero-left">
+              <p class="eyebrow hero-stagger" style="--hero-delay: 40ms">
+                AutoCAD 3D &amp; AI Drafting Workflow
+              </p>
               <h1 class="hero-headline">
-                I’m Abdullah Nadeem, an <span class="headline-accent">AutoCAD 3D Modeler</span> integrating AI workflows to the world of CAD.
+                <span class="reveal-line"><span class="reveal-line-inner" style="--line-delay: 90ms">I’m Abdullah Nadeem,</span></span>
+                <span class="reveal-line"><span class="reveal-line-inner" style="--line-delay: 180ms">an <span class="headline-accent">AutoCAD 3D Modeler</span></span></span>
+                <span class="reveal-line"><span class="reveal-line-inner" style="--line-delay: 270ms">integrating AI workflows</span></span>
+                <span class="reveal-line"><span class="reveal-line-inner" style="--line-delay: 360ms">to the world of CAD.</span></span>
               </h1>
-              <p class="hero-subheadline">
+              <p class="hero-subheadline hero-stagger" style="--hero-delay: 280ms">
                 I produce precision 3D AutoCAD models and orthographic drawing sets with AI workflows like Claude so you can accelerate design approvals and project delivery without manual drafting bottlenecks.
               </p>
-              <div class="hero-actions">
-                <a href="#contact" class="btn btn-primary">Work With Me</a>
+              <div class="hero-actions hero-stagger" style="--hero-delay: 360ms">
+                <a href="#contact" class="btn btn-primary">
+                  <span>Work With Me</span>
+                  <span class="btn-arrow" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </span>
+                </a>
                 <a href="#work" class="btn btn-ghost">View Selected Work</a>
               </div>
             </div>
 
-            <div class="hero-media-frame" data-reveal="scale" data-reveal-delay="120">
-              <div class="media-fallback" aria-hidden="true">
-                <span class="fallback-monogram">AN</span>
-                <span class="fallback-label">Abdullah Nadeem — AutoCAD 3D Modeller</span>
-              </div>
-              <img
-                src="/assets/aistudio/1772464850377__3__b2ae9328.png"
-                data-fallback-src="public/assets/aistudio/1772464850377__3__b2ae9328.png"
-                alt="Portrait of Abdullah Nadeem, AutoCAD 3D Modeller"
-                class="hero-portrait"
-                referrerpolicy="no-referrer"
-              />
-            </div>
-          </div>
-
-          <!-- Full-width proof/metric strip below Hero split -->
-          <div class="hero-metrics" aria-label="Key practice highlights">
-            <div class="metric-item" data-reveal="up" data-reveal-delay="80">
-              <span class="metric-value">AutoCAD 3D</span>
-              <span class="metric-label">Solid &amp; Conceptual Modelling</span>
-            </div>
-            <div class="metric-item" data-reveal="up" data-reveal-delay="160">
-              <span class="metric-value">Claude + CAD</span>
-              <span class="metric-label">AI-Accelerated Drafting Scripts</span>
-            </div>
-            <div class="metric-item" data-reveal="up" data-reveal-delay="240">
-              <span class="metric-value">2D + 3D</span>
-              <span class="metric-label">Synchronized Orthographic Sheets</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. Selected Work -->
-      <section class="section work-section" id="work">
-        <div class="container">
-          <div class="section-header" data-reveal="up">
-            <div>
-              <p class="eyebrow">PROJECTS INTEGRATED WITH AI</p>
-              <h2 class="section-title">Mazar-e-Quaid (Quaid-e-Azam Mausoleum, Karachi)</h2>
-            </div>
-            <p class="section-meta">
-              <span>AutoCAD 3D Conceptual</span>
-              <span aria-hidden="true">·</span>
-              <span>Orthographic Elevations</span>
-            </p>
-          </div>
-
-          <div class="viewer-card" data-reveal="scale">
-            <div class="viewer-card-header">
-              <div class="viewer-card-meta">
-                <h3 class="viewer-card-title">Interactive 3D Model Explorer</h3>
-                <p class="viewer-card-hint">Drag to orbit · Scroll to zoom · Right-drag to pan</p>
-              </div>
-              <a
-                href="/mazar-e-quaid-3d.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-link"
-              >
-                Open Fullscreen Viewer
-              </a>
-            </div>
-            <div class="viewer-frame-wrap">
-              <iframe
-                title="Mazar-e-Quaid Interactive 3D Architectural Model"
-                src="/mazar-e-quaid-3d.html?embed=1&autorotate=1"
-                style="width:100%;height:560px;border:0;border-radius:14px;"
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
-            </div>
-          </div>
-
-          <article class="project-showcase">
-            <div class="project-visual-card" data-reveal="scale">
+            <div class="hero-audio-corner hero-stagger" style="--hero-delay: 400ms">
               <button
                 type="button"
-                class="project-image-trigger"
-                id="open-lightbox-btn"
-                aria-label="Inspect full-resolution Mazar-e-Quaid AutoCAD 3D drawing"
+                class="video-audio-btn"
+                id="video-audio-toggle"
+                aria-pressed="false"
+                aria-label="Unmute background studio video audio"
               >
-                <div class="media-fallback" aria-hidden="true">
-                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                    <path d="M2 17l10 5 10-5"></path>
-                    <path d="M2 12l10 5 10-5"></path>
-                  </svg>
-                  <span class="fallback-label">Mazar-e-Quaid AutoCAD 3D Model</span>
-                </div>
-                <img
-                  src="/assets/aistudio/image_94e8e401.png"
-                  data-fallback-src="public/assets/aistudio/image_94e8e401.png"
-                  alt="AutoCAD 3D conceptual isometric model and front south elevation sheet of Mazar-e-Quaid (Quaid-e-Azam Mausoleum, Karachi)"
-                  class="project-image"
-                  referrerpolicy="no-referrer"
-                />
-                <span class="inspect-hint">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                  </svg>
-                  Inspect Drawing
-                </span>
+                <svg class="icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <line x1="23" y1="9" x2="17" y2="15"></line>
+                  <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+                <svg class="icon-unmuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                <span id="video-audio-label">Sound On</span>
               </button>
             </div>
+          </div>
 
-            <div class="project-details" data-reveal="up" data-reveal-delay="120">
-              <div class="project-tabs" role="tablist" aria-label="Project breakdown views">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="true"
-                  aria-controls="panel-overview"
-                  id="tab-overview"
-                  class="tab-btn is-active"
-                  data-tab="overview"
-                >
-                  Overview
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="panel-specs"
-                  id="tab-specs"
-                  class="tab-btn"
-                  data-tab="specs"
-                >
-                  Dimensions
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="panel-workflow"
-                  id="tab-workflow"
-                  class="tab-btn"
-                  data-tab="workflow"
-                >
-                  AI + CAD Process
-                </button>
-              </div>
-
-              <div class="tab-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
-                <h3 class="project-subtitle">Full Monument Complex &amp; Symmetrical Terraced Gardens</h3>
-                <p class="body-copy">
-                  A complete 3D conceptual AutoCAD reconstruction of Karachi’s Mazar-e-Quaid mausoleum and surrounding formal Charbagh garden grid, paired directly with flat XY-plane orthographic elevation sheets for UCS/View switching.
-                </p>
-                <ul class="detail-list">
-                  <li>Central domed sanctuary with tapered marble walls and pointed arched openings</li>
-                  <li>Elevated stepped plinth, reflective water channel, and symmetrical landscaped quadrants</li>
-                  <li>Integrated Front (South) Elevation sheet with verified structural dimension lines</li>
-                </ul>
-              </div>
-
-              <div class="tab-panel" id="panel-specs" role="tabpanel" aria-labelledby="tab-specs" hidden>
-                <h3 class="project-subtitle">Verified CAD Sheet Measurements</h3>
-                <p class="body-copy">
-                  Every structural mass and garden perimeter is modelled to true architectural scale so contractors and reviewers can pull exact quantities directly from the DWG geometry.
-                </p>
-                <dl class="spec-grid">
-                  <div class="spec-row">
-                    <dt>Platform Footprint</dt>
-                    <dd class="mono-num">75.00 × 75.00 m</dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>Overall Monument Height</dt>
-                    <dd class="mono-num">42.00 m</dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>Visual Style</dt>
-                    <dd>3D Conceptual + Orthographic XY</dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>Project Reference</dt>
-                    <dd class="mono-num">ME-1001 CEP Fall 2026</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div class="tab-panel" id="panel-workflow" role="tabpanel" aria-labelledby="tab-workflow" hidden>
-                <h3 class="project-subtitle">Built Faster with Claude + AutoCAD Automation</h3>
-                <p class="body-copy">
-                  Instead of placing hundreds of repetitive garden pavers, perimeter walls, and tree blocks one by one, AI-assisted coordinate planning and CAD scripting compressed multi-day layout work into hours.
-                </p>
-                <ul class="detail-list">
-                  <li>Parametric grid arrays calculated cleanly before execution inside AutoCAD</li>
-                  <li>Layered geometry separation for greenery, walkways, water features, and monument stonework</li>
-                  <li>Clean, lightweight DWG structure ready for contractor review and developer presentations</li>
-                </ul>
-              </div>
-
-              <div class="project-footer-actions">
-                <button type="button" class="btn btn-secondary" id="open-lightbox-btn-alt">
-                  Open Fullscreen View
-                </button>
-                <a href="#contact" class="text-link">Request a similar 3D model →</a>
+          <!-- Frosted Bottom Dock Bar -->
+          <div class="hero-dock hero-stagger" style="--hero-delay: 420ms" aria-label="Key practice highlights">
+            <div class="hero-dock-item spotlight-card">
+              <span class="dock-index">01</span>
+              <div class="dock-copy">
+                <span class="dock-title">AutoCAD 3D</span>
+                <span class="dock-label">Solid &amp; Conceptual Modelling</span>
               </div>
             </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 4. About & Skills -->
-      <section class="section about-section" id="about">
-        <div class="container">
-          <div class="about-grid">
-            <div class="about-bio-col" data-reveal="up">
-              <p class="eyebrow">02. About &amp; Skills</p>
-              <h2 class="section-title">Precision CAD meets modern AI speed.</h2>
-              <p class="lead-copy">
-                I am an AutoCAD 3D modeller who uses AI tools like Claude to produce accurate 3D models and architectural drafting packages in a fraction of traditional turnaround time.
-              </p>
-              <p class="body-copy">
-                Whether you are a contractor verifying site massing, an AutoCAD designer clearing a tight deadline, or a real estate developer presenting a project before breaking ground, I bridge rigorous CAD geometry with AI-assisted automation so nothing slows your build down.
-              </p>
+            <div class="hero-dock-item spotlight-card">
+              <span class="dock-index">02</span>
+              <div class="dock-copy">
+                <span class="dock-title">Claude + CAD</span>
+                <span class="dock-label">AI-Accelerated Drafting Scripts</span>
+              </div>
             </div>
-
-            <div class="about-skills-col" data-reveal="up" data-reveal-delay="100">
-              <h3 class="skills-heading">Core Capabilities</h3>
-              <ul class="skills-list">
-                <li class="skill-row" data-reveal="up" data-reveal-delay="80">
-                  <div class="skill-main">
-                    <span class="skill-name">AutoCAD 3D Modeller</span>
-                    <span class="skill-desc">3D solid &amp; conceptual architectural massing, monuments, and site layouts</span>
-                  </div>
-                  <span class="skill-index">01</span>
-                </li>
-                <li class="skill-row" data-reveal="up" data-reveal-delay="140">
-                  <div class="skill-main">
-                    <span class="skill-name">AI-Assisted CAD Workflows (Claude)</span>
-                    <span class="skill-desc">Rapid script generation, repetitive array automation, and geometric verification</span>
-                  </div>
-                  <span class="skill-index">02</span>
-                </li>
-                <li class="skill-row" data-reveal="up" data-reveal-delay="200">
-                  <div class="skill-main">
-                    <span class="skill-name">Orthographic Elevations &amp; Plans</span>
-                    <span class="skill-desc">Dimensioned 2D front, side, and plan sheets synchronized with 3D geometry</span>
-                  </div>
-                  <span class="skill-index">03</span>
-                </li>
-                <li class="skill-row" data-reveal="up" data-reveal-delay="260">
-                  <div class="skill-main">
-                    <span class="skill-name">Developer &amp; Contractor Support</span>
-                    <span class="skill-desc">Clean layer organization and presentation-ready DWG deliverables</span>
-                  </div>
-                  <span class="skill-index">04</span>
-                </li>
-              </ul>
+            <div class="hero-dock-item spotlight-card">
+              <span class="dock-index">03</span>
+              <div class="dock-copy">
+                <span class="dock-title">2D + 3D</span>
+                <span class="dock-label">Synchronized Orthographic Sheets</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 5. Contact -->
-      <section class="section contact-section" id="contact">
-        <div class="container">
-          <div class="contact-grid">
-            <div class="contact-info-col" data-reveal="up">
-              <p class="eyebrow">03. Contact</p>
-              <h2 class="section-title">Let’s build your next 3D CAD project faster.</h2>
-              <p class="body-copy">
-                Have blueprints, concept sketches, or site dimensions ready? Send your brief below or reach out directly by email or LinkedIn.
-              </p>
-
-              <div class="contact-direct-list">
-                <div class="contact-direct-item">
-                  <span class="contact-label">Email</span>
-                  <div class="contact-value-row">
-                    <a href="mailto:besuperioredutech@gmail.com" class="contact-link">
-                      besuperioredutech@gmail.com
-                    </a>
-                    <button
-                      type="button"
-                      class="copy-btn"
-                      id="copy-email-btn"
-                      data-copy="besuperioredutech@gmail.com"
-                      aria-label="Copy email address"
-                    >
-                      Copy
-                    </button>
-                  </div>
+      <!-- Scrollable Frosted Curtain Deck -->
+      <div class="curtain-stack">
+        <!-- 3. Selected Work -->
+        <section class="section curtain-section work-section" id="work" data-curtain>
+          <div class="container">
+            <div class="section-sheet">
+              <div class="section-header" data-reveal="up">
+                <div>
+                  <p class="eyebrow">PROJECTS INTEGRATED WITH AI</p>
+                  <h2 class="section-title">Mazar-e-Quaid (Quaid-e-Azam Mausoleum, Karachi)</h2>
                 </div>
+                <p class="section-meta">
+                  <span>AutoCAD 3D Conceptual</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Orthographic Elevations</span>
+                </p>
+              </div>
 
-                <div class="contact-direct-item">
-                  <span class="contact-label">LinkedIn</span>
-                  <div class="contact-value-row">
-                    <a
-                      href="https://www.linkedin.com/in/abdullah-nadeem-49b424352"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="contact-link"
-                    >
-                      linkedin.com/in/abdullah-nadeem-49b424352 ↗
-                    </a>
+              <div class="viewer-card spotlight-card" data-reveal="scale" data-reveal-delay="80">
+                <div class="viewer-card-header">
+                  <div class="viewer-card-meta">
+                    <h3 class="viewer-card-title">Interactive 3D Model Explorer</h3>
+                    <p class="viewer-card-hint">Drag to orbit · Scroll to zoom · Right-drag to pan</p>
                   </div>
+                  <a
+                    href="/mazar-e-quaid-3d.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                  >
+                    Open Fullscreen Viewer ↗
+                  </a>
+                </div>
+                <div class="viewer-frame-wrap">
+                  <iframe
+                    title="Mazar-e-Quaid Interactive 3D Architectural Model"
+                    src="/mazar-e-quaid-3d.html?embed=1&autorotate=1"
+                    style="width:100%;height:560px;border:0;border-radius:14px;"
+                    allowfullscreen
+                    loading="lazy"
+                  ></iframe>
                 </div>
               </div>
-            </div>
 
-            <div class="contact-form-col" data-reveal="up" data-reveal-delay="120">
-              <form class="contact-form" id="contact-form" novalidate>
-                <div class="form-field">
-                  <label for="sender-name">Name</label>
-                  <input
-                    type="text"
-                    id="sender-name"
-                    name="name"
-                    placeholder="e.g. Tariq Mahmood"
-                    autocomplete="name"
-                    required
-                  />
-                </div>
-
-                <div class="form-field">
-                  <label for="sender-email">Email</label>
-                  <input
-                    type="email"
-                    id="sender-email"
-                    name="email"
-                    placeholder="you@company.com"
-                    autocomplete="email"
-                    required
-                  />
-                </div>
-
-                <div class="form-field">
-                  <label for="project-role">Who You Are</label>
-                  <select id="project-role" name="role">
-                    <option value="Contractor">Contractor</option>
-                    <option value="AutoCAD Designer">AutoCAD Designer</option>
-                    <option value="Real Estate Developer">Real Estate Developer</option>
-                    <option value="Architect / Engineer">Architect / Engineer</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-
-                <div class="form-field">
-                  <label for="project-message">Project Details</label>
-                  <textarea
-                    id="project-message"
-                    name="message"
-                    rows="4"
-                    placeholder="Share your scope, dimensions, or target deadline..."
-                    required
-                  ></textarea>
-                </div>
-
-                <div class="form-actions">
-                  <button type="submit" class="btn btn-primary btn-full">
-                    Send Message to besuperioredutech@gmail.com
+              <article class="project-showcase">
+                <div class="project-visual-card spotlight-card" data-reveal="scale" data-reveal-delay="120">
+                  <button
+                    type="button"
+                    class="project-image-trigger"
+                    id="open-lightbox-btn"
+                    aria-label="Inspect full-resolution Mazar-e-Quaid AutoCAD 3D drawing"
+                  >
+                    <div class="media-fallback" aria-hidden="true">
+                      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                        <path d="M2 17l10 5 10-5"></path>
+                        <path d="M2 12l10 5 10-5"></path>
+                      </svg>
+                      <span class="fallback-label">Mazar-e-Quaid AutoCAD 3D Model</span>
+                    </div>
+                    <img
+                      src="/assets/aistudio/image_94e8e401.png"
+                      data-fallback-src="public/assets/aistudio/image_94e8e401.png"
+                      alt="AutoCAD 3D conceptual isometric model and front south elevation sheet of Mazar-e-Quaid (Quaid-e-Azam Mausoleum, Karachi)"
+                      class="project-image"
+                      referrerpolicy="no-referrer"
+                    />
+                    <span class="inspect-hint">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <line x1="11" y1="8" x2="11" y2="14"></line>
+                        <line x1="8" y1="11" x2="14" y2="11"></line>
+                      </svg>
+                      Inspect Drawing
+                    </span>
                   </button>
                 </div>
 
-                <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></div>
-              </form>
+                <div class="project-details spotlight-card" data-reveal="up" data-reveal-delay="180">
+                  <div class="project-tabs" role="tablist" aria-label="Project breakdown views">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      aria-controls="panel-overview"
+                      id="tab-overview"
+                      class="tab-btn is-active"
+                      data-tab="overview"
+                    >
+                      Overview
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="panel-specs"
+                      id="tab-specs"
+                      class="tab-btn"
+                      data-tab="specs"
+                    >
+                      Dimensions
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="panel-workflow"
+                      id="tab-workflow"
+                      class="tab-btn"
+                      data-tab="workflow"
+                    >
+                      AI + CAD Process
+                    </button>
+                  </div>
+
+                  <div class="tab-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+                    <h3 class="project-subtitle">Full Monument Complex &amp; Symmetrical Terraced Gardens</h3>
+                    <p class="body-copy">
+                      A complete 3D conceptual AutoCAD reconstruction of Karachi’s Mazar-e-Quaid mausoleum and surrounding formal Charbagh garden grid, paired directly with flat XY-plane orthographic elevation sheets for UCS/View switching.
+                    </p>
+                    <ul class="detail-list">
+                      <li>Central domed sanctuary with tapered marble walls and pointed arched openings</li>
+                      <li>Elevated stepped plinth, reflective water channel, and symmetrical landscaped quadrants</li>
+                      <li>Integrated Front (South) Elevation sheet with verified structural dimension lines</li>
+                    </ul>
+                  </div>
+
+                  <div class="tab-panel" id="panel-specs" role="tabpanel" aria-labelledby="tab-specs" hidden>
+                    <h3 class="project-subtitle">Verified CAD Sheet Measurements</h3>
+                    <p class="body-copy">
+                      Every structural mass and garden perimeter is modelled to true architectural scale so contractors and reviewers can pull exact quantities directly from the DWG geometry.
+                    </p>
+                    <dl class="spec-grid">
+                      <div class="spec-row">
+                        <dt>Platform Footprint</dt>
+                        <dd class="mono-num">75.00 × 75.00 m</dd>
+                      </div>
+                      <div class="spec-row">
+                        <dt>Overall Monument Height</dt>
+                        <dd class="mono-num">42.00 m</dd>
+                      </div>
+                      <div class="spec-row">
+                        <dt>Visual Style</dt>
+                        <dd>3D Conceptual + Orthographic XY</dd>
+                      </div>
+                      <div class="spec-row">
+                        <dt>Project Reference</dt>
+                        <dd class="mono-num">ME-1001 CEP Fall 2026</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="tab-panel" id="panel-workflow" role="tabpanel" aria-labelledby="tab-workflow" hidden>
+                    <h3 class="project-subtitle">Built Faster with Claude + AutoCAD Automation</h3>
+                    <p class="body-copy">
+                      Instead of placing hundreds of repetitive garden pavers, perimeter walls, and tree blocks one by one, AI-assisted coordinate planning and CAD scripting compressed multi-day layout work into hours.
+                    </p>
+                    <ul class="detail-list">
+                      <li>Parametric grid arrays calculated cleanly before execution inside AutoCAD</li>
+                      <li>Layered geometry separation for greenery, walkways, water features, and monument stonework</li>
+                      <li>Clean, lightweight DWG structure ready for contractor review and developer presentations</li>
+                    </ul>
+                  </div>
+
+                  <div class="project-footer-actions">
+                    <button type="button" class="btn btn-secondary" id="open-lightbox-btn-alt">
+                      <span>Open Fullscreen View</span>
+                    </button>
+                    <a href="#contact" class="text-link">Request a similar 3D model →</a>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <!-- 4. About & Skills -->
+        <section class="section curtain-section about-section" id="about" data-curtain>
+          <div class="container">
+            <div class="section-sheet">
+              <div class="about-header-grid" data-reveal="up">
+                <div>
+                  <p class="eyebrow">02. About &amp; Skills</p>
+                  <h2 class="section-title">Precision CAD meets modern AI speed.</h2>
+                </div>
+                <div class="about-bio-copy">
+                  <p class="lead-copy">
+                    I am an AutoCAD 3D modeller who uses AI tools like Claude to produce accurate 3D models and architectural drafting packages in a fraction of traditional turnaround time.
+                  </p>
+                  <p class="body-copy">
+                    Whether you are a contractor verifying site massing, an AutoCAD designer clearing a tight deadline, or a real estate developer presenting a project before breaking ground, I bridge rigorous CAD geometry with AI-assisted automation so nothing slows your build down.
+                  </p>
+                </div>
+              </div>
+
+              <div class="capabilities-grid" aria-label="Core Capabilities">
+                <article class="capability-card spotlight-card" data-reveal="up" data-reveal-delay="60">
+                  <div class="capability-top">
+                    <span class="capability-index">01</span>
+                    <span class="capability-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <h3 class="capability-title">AutoCAD 3D Modeller</h3>
+                  <p class="capability-desc">
+                    3D solid and conceptual architectural massing, monuments, and complete site layouts.
+                  </p>
+                  <ul class="capability-points">
+                    <li>Architectural Massing</li>
+                    <li>3D Solids &amp; Meshes</li>
+                    <li>Conceptual Views</li>
+                  </ul>
+                </article>
+
+                <article class="capability-card spotlight-card" data-reveal="up" data-reveal-delay="140">
+                  <div class="capability-top">
+                    <span class="capability-index">02</span>
+                    <span class="capability-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <h3 class="capability-title">AI + Claude CAD Workflows</h3>
+                  <p class="capability-desc">
+                    Rapid coordinate script generation, repetitive array automation, and geometric verification.
+                  </p>
+                  <ul class="capability-points">
+                    <li>Parametric Arrays</li>
+                    <li>CAD Script Generation</li>
+                    <li>Fast Revisions</li>
+                  </ul>
+                </article>
+
+                <article class="capability-card spotlight-card" data-reveal="up" data-reveal-delay="220">
+                  <div class="capability-top">
+                    <span class="capability-index">03</span>
+                    <span class="capability-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <h3 class="capability-title">Orthographic Elevations</h3>
+                  <p class="capability-desc">
+                    Dimensioned 2D front, side, and plan sheets synchronized cleanly with 3D model geometry.
+                  </p>
+                  <ul class="capability-points">
+                    <li>XY Plane Drafting</li>
+                    <li>Scale Dimensions</li>
+                    <li>UCS View Alignment</li>
+                  </ul>
+                </article>
+
+                <article class="capability-card spotlight-card" data-reveal="up" data-reveal-delay="300">
+                  <div class="capability-top">
+                    <span class="capability-index">04</span>
+                    <span class="capability-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <h3 class="capability-title">Contractor &amp; Dev Support</h3>
+                  <p class="capability-desc">
+                    Clean layer organization and presentation-ready DWG deliverables built for fast approvals.
+                  </p>
+                  <ul class="capability-points">
+                    <li>Clean Layer Trees</li>
+                    <li>Real Estate Visuals</li>
+                    <li>Site Quantity Clarity</li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Contact -->
+        <section class="section curtain-section contact-section" id="contact" data-curtain>
+          <div class="container">
+            <div class="section-sheet">
+              <div class="contact-grid">
+                <div class="contact-info-col" data-reveal="up">
+                  <p class="eyebrow">03. Contact</p>
+                  <h2 class="section-title">Let’s connect &amp; build your next 3D CAD project faster.</h2>
+                  <p class="body-copy">
+                    Have blueprints, concept sketches, or site dimensions ready? Send your brief below or reach out directly by email or LinkedIn.
+                  </p>
+
+                  <div class="contact-direct-list">
+                    <div class="contact-direct-item">
+                      <span class="contact-label">Email</span>
+                      <div class="contact-value-row">
+                        <a href="mailto:besuperioredutech@gmail.com" class="contact-link">
+                          besuperioredutech@gmail.com
+                        </a>
+                        <button
+                          type="button"
+                          class="copy-btn"
+                          id="copy-email-btn"
+                          data-copy="besuperioredutech@gmail.com"
+                          aria-label="Copy email address"
+                        >
+                          Copy
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="contact-direct-item">
+                      <span class="contact-label">LinkedIn</span>
+                      <div class="contact-value-row">
+                        <a
+                          href="https://www.linkedin.com/in/abdullah-nadeem-49b424352"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="contact-link"
+                        >
+                          linkedin.com/in/abdullah-nadeem-49b424352 ↗
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="contact-form-col" data-reveal="up" data-reveal-delay="120">
+                  <form class="contact-form spotlight-card" id="contact-form" novalidate>
+                    <div class="form-row-two">
+                      <div class="form-field">
+                        <label for="sender-name">Name</label>
+                        <input
+                          type="text"
+                          id="sender-name"
+                          name="name"
+                          placeholder="e.g. Tariq Mahmood"
+                          autocomplete="name"
+                          required
+                        />
+                      </div>
+
+                      <div class="form-field">
+                        <label for="sender-email">Email</label>
+                        <input
+                          type="email"
+                          id="sender-email"
+                          name="email"
+                          placeholder="you@company.com"
+                          autocomplete="email"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="project-role">Who You Are</label>
+                      <select id="project-role" name="role">
+                        <option value="Contractor">Contractor</option>
+                        <option value="AutoCAD Designer">AutoCAD Designer</option>
+                        <option value="Real Estate Developer">Real Estate Developer</option>
+                        <option value="Architect / Engineer">Architect / Engineer</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="project-message">Project Details</label>
+                      <textarea
+                        id="project-message"
+                        name="message"
+                        rows="4"
+                        placeholder="Share your scope, dimensions, or target deadline..."
+                        required
+                      ></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                      <button type="submit" class="btn btn-primary btn-full">
+                        <span>Send Message to besuperioredutech@gmail.com</span>
+                        <span class="btn-arrow" aria-hidden="true">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                          </svg>
+                        </span>
+                      </button>
+                    </div>
+
+                    <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p class="footer-copy">© <span id="current-year">2026</span> Abdullah Nadeem. AutoCAD 3D Modeller.</p>
-        <div class="footer-links">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-          <a href="https://www.linkedin.com/in/abdullah-nadeem-49b424352" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <footer class="site-footer" id="footer-stage">
+      <div class="container">
+        <div class="footer-sheet" data-reveal="up">
+          <div class="footer-top">
+            <div class="footer-brand-block">
+              <p class="footer-wordmark">Abdullah Nadeem</p>
+              <p class="footer-tagline">
+                AutoCAD 3D modelling &amp; AI-accelerated drafting for contractors, designers, and real estate developers.
+              </p>
+              <a href="#contact" class="btn btn-primary btn-sm">
+                <span>Start a Project</span>
+                <span class="btn-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </div>
+
+            <div class="footer-columns">
+              <div class="footer-col">
+                <p class="footer-col-title">Navigation</p>
+                <a href="#top">Top</a>
+                <a href="#work">Work</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+              </div>
+              <div class="footer-col">
+                <p class="footer-col-title">Connect</p>
+                <a href="mailto:besuperioredutech@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/abdullah-nadeem-49b424352" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <p class="footer-copy">© <span id="current-year">2026</span> Abdullah Nadeem. AutoCAD 3D Modeller.</p>
+            <p class="footer-copy">Built with pure HTML, CSS &amp; Vanilla JS.</p>
+          </div>
         </div>
       </div>
     </footer>

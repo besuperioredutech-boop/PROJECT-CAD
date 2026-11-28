@@ -20,9 +20,61 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // 3. Whole-website Scroll-Down Animations, Scroll Progress Bar, Grid Parallax & Active Nav Highlight
+  // 3. Motion Preferences & Hero Entrance Trigger
   var prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!prefersReducedMotion) {
+    document.documentElement.classList.add("hero-anim-ready");
+  }
+
+  // 3b. Hero Studio Reel Video Fallback, Reduced Motion & Audio Toggle
+  var heroVideo = document.getElementById("hero-reel-video");
+  var videoAudioToggle = document.getElementById("video-audio-toggle");
+  var videoAudioLabel = document.getElementById("video-audio-label");
+
+  if (heroVideo) {
+    var videoFallback = heroVideo.getAttribute("data-fallback-src");
+    var videoSource = heroVideo.querySelector("source");
+    if (videoSource && videoFallback) {
+      videoSource.addEventListener("error", function () {
+        if (videoSource.getAttribute("src") !== videoFallback) {
+          videoSource.setAttribute("src", videoFallback);
+          heroVideo.load();
+        }
+      });
+    }
+
+    if (prefersReducedMotion) {
+      heroVideo.removeAttribute("autoplay");
+      heroVideo.pause();
+    }
+
+    if (videoAudioToggle) {
+      var mutedIcon = videoAudioToggle.querySelector(".icon-muted");
+      var unmutedIcon = videoAudioToggle.querySelector(".icon-unmuted");
+
+      videoAudioToggle.addEventListener("click", function () {
+        var willUnmute = heroVideo.muted;
+        heroVideo.muted = !willUnmute;
+        if (heroVideo.paused) {
+          heroVideo.play().catch(function () {});
+        }
+        videoAudioToggle.setAttribute("aria-pressed", willUnmute ? "true" : "false");
+        videoAudioToggle.setAttribute(
+          "aria-label",
+          willUnmute ? "Mute studio reel audio" : "Unmute studio reel audio"
+        );
+        if (videoAudioLabel) {
+          videoAudioLabel.textContent = willUnmute ? "Mute" : "Sound On";
+        }
+        if (mutedIcon) mutedIcon.hidden = willUnmute;
+        if (unmutedIcon) unmutedIcon.hidden = !willUnmute;
+      });
+    }
+  }
+
+  // 4. IntersectionObserver for Staggered Element Reveals inside Sections
   var revealElements = document.querySelectorAll("[data-reveal]");
 
   if (!prefersReducedMotion && "IntersectionObserver" in window && revealElements.length > 0) {
@@ -42,8 +94,8 @@
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px"
+        threshold: 0.1,
+        rootMargin: "0px 0px -36px 0px"
       }
     );
 
@@ -56,9 +108,12 @@
     });
   }
 
-  // Scroll progress bar + subtle CAD coordinate grid parallax + active nav section tracking
+  // 5. Scroll-Driven Curtain Deck, Pinned Portrait Backdrop Scrub, Progress & Nav Highlight
+  var rootStyle = document.documentElement.style;
+  var siteHeader = document.getElementById("top");
   var progressBar = document.getElementById("scroll-progress");
   var cadGrid = document.querySelector(".cad-grid-bg");
+  var curtainSections = document.querySelectorAll("[data-curtain]");
   var navLinks = document.querySelectorAll(".site-nav .nav-link");
   var trackedSections = ["work", "about", "contact"]
     .map(function (id) {
@@ -68,24 +123,75 @@
 
   var ticking = false;
 
+  function clamp(val, min, max) {
+    return Math.min(max, Math.max(min, val));
+  }
+
   function updateOnScroll() {
     ticking = false;
     var scrollY = window.scrollY || window.pageYOffset || 0;
-    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    var ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+    var winH = window.innerHeight || 800;
+    var docHeight = document.documentElement.scrollHeight - winH;
+    var ratio = docHeight > 0 ? clamp(scrollY / docHeight, 0, 1) : 0;
+
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-scrolled", scrollY > 24);
+    }
 
     if (progressBar) {
       progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
     }
 
-    if (cadGrid && !prefersReducedMotion) {
-      var drift = Math.min(48, scrollY * 0.04);
-      cadGrid.style.transform = "translate3d(0, " + (-drift).toFixed(2) + "px, 0)";
+    if (!prefersReducedMotion) {
+      // Subtle CAD grid parallax
+      if (cadGrid) {
+        var drift = Math.min(56, scrollY * 0.045);
+        cadGrid.style.transform = "translate3d(0, " + (-drift).toFixed(2) + "px, 0)";
+      }
+
+      // Pinned Studio Video Backdrop Scrub:
+      // Crystal clear at Hero (0), soft blur + dim while reading cards, gentle lift near Footer
+      var heroExitP = clamp(scrollY / (winH * 0.75), 0, 1);
+      var footerEase = ratio > 0.86 ? clamp((ratio - 0.86) / 0.14, 0, 1) : 0;
+
+      var blurPx = heroExitP * 11 * (1 - footerEase * 0.55);
+      var dimOpacity = 0.16 + heroExitP * 0.66 - footerEase * 0.24;
+      var stageScale = 1 + heroExitP * 0.055 - footerEase * 0.025;
+      var stageShiftY = -heroExitP * 14;
+
+      rootStyle.setProperty("--stage-blur", blurPx.toFixed(2) + "px");
+      rootStyle.setProperty("--stage-dim", dimOpacity.toFixed(3));
+      rootStyle.setProperty("--stage-scale", stageScale.toFixed(4));
+      rootStyle.setProperty("--stage-shift-y", stageShiftY.toFixed(2) + "px");
+
+      // Stacked Frosted Curtain Section Motion
+      curtainSections.forEach(function (section) {
+        var rect = section.getBoundingClientRect();
+        // Progress from just below viewport (winH) up to settled reading zone (winH * 0.25)
+        if (rect.top > winH) {
+          section.style.transform = "translate3d(0, 34px, 0) scale(0.96)";
+          section.style.opacity = "0.75";
+        } else if (rect.top > winH * 0.22) {
+          var enterP = clamp(1 - (rect.top - winH * 0.22) / (winH * 0.78), 0, 1);
+          var eased = 1 - Math.pow(1 - enterP, 3);
+          var y = (1 - eased) * 34;
+          var s = 0.96 + eased * 0.04;
+          var op = 0.75 + eased * 0.25;
+          section.style.transform =
+            "translate3d(0, " + y.toFixed(2) + "px, 0) scale(" + s.toFixed(4) + ")";
+          section.style.opacity = op.toFixed(3);
+        } else {
+          // Resting cleanly in identity transform so embedded 3D iframe stays crisp
+          section.style.transform = "none";
+          section.style.opacity = "1";
+        }
+      });
     }
 
+    // Active nav section tracking
     if (trackedSections.length > 0 && navLinks.length > 0) {
       var currentId = "";
-      var triggerY = scrollY + window.innerHeight * 0.35;
+      var triggerY = scrollY + winH * 0.35;
       trackedSections.forEach(function (section) {
         if (section.offsetTop <= triggerY) {
           currentId = section.id;
@@ -110,7 +216,48 @@
   window.addEventListener("resize", requestScrollTick, { passive: true });
   updateOnScroll();
 
-  // 4. Mobile navigation drawer toggle
+  // 6. Desktop Subtle Pointer Parallax on Portrait Stage & Spotlight Hover on Cards
+  var hasFinePointer =
+    window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+
+  if (!prefersReducedMotion && hasFinePointer) {
+    var mouseTicking = false;
+    var targetMouseX = 0;
+    var targetMouseY = 0;
+
+    window.addEventListener(
+      "pointermove",
+      function (event) {
+        var normX = event.clientX / (window.innerWidth || 1) - 0.5;
+        var normY = event.clientY / (window.innerHeight || 1) - 0.5;
+        targetMouseX = normX * -14;
+        targetMouseY = normY * -10;
+
+        if (!mouseTicking) {
+          mouseTicking = true;
+          window.requestAnimationFrame(function () {
+            mouseTicking = false;
+            rootStyle.setProperty("--mouse-x", targetMouseX.toFixed(2) + "px");
+            rootStyle.setProperty("--mouse-y", targetMouseY.toFixed(2) + "px");
+          });
+        }
+      },
+      { passive: true }
+    );
+
+    var spotlightCards = document.querySelectorAll(".spotlight-card");
+    spotlightCards.forEach(function (card) {
+      card.addEventListener("pointermove", function (event) {
+        var rect = card.getBoundingClientRect();
+        var x = event.clientX - rect.left;
+        var y = event.clientY - rect.top;
+        card.style.setProperty("--spot-x", x.toFixed(1) + "px");
+        card.style.setProperty("--spot-y", y.toFixed(1) + "px");
+      });
+    });
+  }
+
+  // 7. Mobile navigation drawer toggle
   var menuToggle = document.getElementById("menu-toggle");
   var mobileDrawer = document.getElementById("mobile-drawer");
   if (menuToggle && mobileDrawer) {
@@ -136,7 +283,7 @@
     });
   }
 
-  // 5. Selected Work interactive tabs
+  // 8. Selected Work interactive tabs
   var tabButtons = document.querySelectorAll(".tab-btn[data-tab]");
   var tabPanels = document.querySelectorAll(".tab-panel");
 
@@ -158,7 +305,7 @@
     });
   });
 
-  // 6. Fullscreen Lightbox for Mazar-e-Quaid CAD drawing
+  // 9. Fullscreen Lightbox for Mazar-e-Quaid CAD drawing
   var lightbox = document.getElementById("project-lightbox");
   var openBtns = [
     document.getElementById("open-lightbox-btn"),
@@ -197,7 +344,7 @@
     }
   });
 
-  // 7. Copy email button
+  // 10. Copy email button
   var copyEmailBtn = document.getElementById("copy-email-btn");
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener("click", function () {
@@ -218,7 +365,7 @@
     });
   }
 
-  // 8. Contact form validation & mailto handoff to besuperioredutech@gmail.com
+  // 11. Contact form validation & mailto handoff to besuperioredutech@gmail.com
   var contactForm = document.getElementById("contact-form");
   var formFeedback = document.getElementById("form-feedback");
 
