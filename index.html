@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,9 +21,55 @@
       href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("abdullah-cad-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+          if (
+            !window.matchMedia ||
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            document.documentElement.classList.add("hero-anim-ready");
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <!-- Interactive Screen Cursor Animation (Working Magnifying Glass -> Arrow on Buttons) -->
+    <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+      <div class="cursor-magnifier">
+        <span class="mag-lens">
+          <span class="mag-scan"></span>
+          <span class="mag-glint"></span>
+          <span class="mag-cross"></span>
+        </span>
+        <span class="mag-handle"></span>
+      </div>
+      <div class="cursor-arrow">
+        <svg class="cursor-arrow-svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path
+            class="cursor-arrow-trail"
+            d="M6 6L24 14.5L15.8 17.3L12.8 25.5L6 6Z"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+          <path
+            class="cursor-arrow-body"
+            d="M3 3L21.5 11.6L13.4 14.4L10.4 22.8L3 3Z"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </div>
+
     <!-- Fixed AutoCAD Model-Space Coordinate Grid -->
     <div class="cad-grid-bg" aria-hidden="true"></div>
 
@@ -53,8 +99,17 @@
       <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
       <div class="container header-inner">
         <a href="#top" class="brand-wordmark">
-          <span class="brand-mark" aria-hidden="true"></span>
-          Abdullah Nadeem
+          <img
+            src="/assets/aistudio/1772464850377__3__b2ae9328.png"
+            data-fallback-src="public/assets/aistudio/1772464850377__3__b2ae9328.png"
+            alt=""
+            class="brand-avatar"
+            width="34"
+            height="34"
+            aria-hidden="true"
+            referrerpolicy="no-referrer"
+          />
+          <span>Abdullah Nadeem</span>
         </a>
 
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
@@ -64,6 +119,29 @@
         </nav>
 
         <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle-btn"
+            id="theme-toggle"
+            aria-pressed="false"
+            aria-label="Switch to light mode"
+          >
+            <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <line x1="12" y1="2" x2="12" y2="4"></line>
+              <line x1="12" y1="20" x2="12" y2="22"></line>
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+              <line x1="2" y1="12" x2="4" y2="12"></line>
+              <line x1="20" y1="12" x2="22" y2="12"></line>
+              <line x1="6.34" y1="17.66" x2="4.93" y2="19.07"></line>
+              <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"></line>
+            </svg>
+            <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="theme-toggle-label" id="theme-toggle-label">Light</span>
+          </button>
           <a href="#contact" class="btn btn-primary btn-sm header-cta">
             <span>Work With Me</span>
             <span class="btn-arrow" aria-hidden="true">
@@ -95,6 +173,9 @@
           <a href="#work" class="mobile-nav-link">Work</a>
           <a href="#about" class="mobile-nav-link">About</a>
           <a href="#contact" class="mobile-nav-link">Contact</a>
+          <button type="button" class="btn btn-secondary mobile-theme-btn" id="mobile-theme-toggle">
+            Switch to Light Mode
+          </button>
           <a href="#contact" class="btn btn-primary mobile-nav-cta">Work With Me</a>
         </nav>
       </div>
@@ -106,16 +187,16 @@
         <div class="container hero-container">
           <div class="hero-stage-grid">
             <div class="hero-left">
-              <p class="eyebrow hero-stagger" style="--hero-delay: 40ms">
+              <p class="eyebrow hero-stagger" style="--hero-delay: 60ms">
                 AutoCAD 3D &amp; AI Drafting Workflow
               </p>
               <h1 class="hero-headline">
-                <span class="reveal-line"><span class="reveal-line-inner" style="--line-delay: 90ms">I’m Abdullah Nadeem,</span></span>
-                <span class="reveal-line"><span class="reveal-line-inner" style="--line-delay: 180ms">an <span class="headline-accent">AutoCAD 3D Modeler</span></span></span>
-                <span class="reveal-line"><span class="reveal-line-inner" style="--line-delay: 270ms">integrating AI workflows</span></span>
-                <span class="reveal-line"><span class="reveal-line-inner" style="--line-delay: 360ms">to the world of CAD.</span></span>
+                <span class="reveal-line"><span class="reveal-line-inner" style="--line-delay: 160ms">I’m Abdullah Nadeem,</span></span>
+                <span class="reveal-line"><span class="reveal-line-inner" style="--line-delay: 300ms">an <span class="headline-accent">AutoCAD 3D Modeler</span></span></span>
+                <span class="reveal-line"><span class="reveal-line-inner" style="--line-delay: 440ms">integrating AI workflows</span></span>
+                <span class="reveal-line"><span class="reveal-line-inner" style="--line-delay: 580ms">to the world of CAD.</span></span>
               </h1>
-              <p class="hero-subheadline hero-stagger" style="--hero-delay: 280ms">
+              <p class="hero-subheadline hero-stagger" style="--hero-delay: 720ms">
                 I produce precision 3D AutoCAD models and orthographic drawing sets with AI workflows like Claude so you can accelerate design approvals and project delivery without manual drafting bottlenecks.
               </p>
               <div class="hero-actions hero-stagger" style="--hero-delay: 360ms">

@@ -20,6 +20,60 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
+  // 2b. Dark / Light Theme Toggle & Persistence
+  var THEME_STORAGE_KEY = "abdullah-cad-theme";
+  var themeToggleBtn = document.getElementById("theme-toggle");
+  var themeToggleLabel = document.getElementById("theme-toggle-label");
+  var mobileThemeToggleBtn = document.getElementById("mobile-theme-toggle");
+
+  function applyTheme(theme) {
+    var nextTheme = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", nextTheme);
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch (e) {}
+
+    var isLight = nextTheme === "light";
+
+    if (themeToggleBtn) {
+      var sunIcon = themeToggleBtn.querySelector(".theme-icon-sun");
+      var moonIcon = themeToggleBtn.querySelector(".theme-icon-moon");
+      themeToggleBtn.setAttribute("aria-pressed", isLight ? "true" : "false");
+      themeToggleBtn.setAttribute(
+        "aria-label",
+        isLight ? "Switch to dark mode" : "Switch to light mode"
+      );
+      if (sunIcon) sunIcon.hidden = isLight;
+      if (moonIcon) moonIcon.hidden = !isLight;
+    }
+
+    if (themeToggleLabel) {
+      themeToggleLabel.textContent = isLight ? "Dark" : "Light";
+    }
+
+    if (mobileThemeToggleBtn) {
+      mobileThemeToggleBtn.textContent = isLight
+        ? "Switch to Dark Mode"
+        : "Switch to Light Mode";
+    }
+  }
+
+  var initialTheme = document.documentElement.getAttribute("data-theme") || "dark";
+  applyTheme(initialTheme);
+
+  function toggleTheme() {
+    var current = document.documentElement.getAttribute("data-theme") || "dark";
+    applyTheme(current === "light" ? "dark" : "light");
+  }
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", toggleTheme);
+  }
+  if (mobileThemeToggleBtn) {
+    mobileThemeToggleBtn.addEventListener("click", toggleTheme);
+  }
+
   // 3. Motion Preferences & Hero Entrance Trigger
   var prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -253,6 +307,221 @@
         var y = event.clientY - rect.top;
         card.style.setProperty("--spot-x", x.toFixed(1) + "px");
         card.style.setProperty("--spot-y", y.toFixed(1) + "px");
+      });
+    });
+
+    // Interactive Desktop Screen Cursor (Working Magnifying Glass -> Animated Arrow on Buttons)
+    var cursorAura = document.getElementById("cursor-aura");
+    var cursorRing = document.getElementById("cursor-ring");
+
+    if (cursorAura && cursorRing) {
+      document.documentElement.classList.add("has-custom-cursor");
+
+      var targetCursorX = -200;
+      var targetCursorY = -200;
+      var auraX = -200;
+      var auraY = -200;
+      var ringX = -200;
+      var ringY = -200;
+      var cursorVisible = false;
+      var cursorRafId = 0;
+
+      var buttonSelector =
+        "button, .btn, .nav-link, .theme-toggle-btn, .tab-btn, .copy-btn, .menu-toggle, .lightbox-close, a";
+      var inspectSelector =
+        ".project-visual-card, .viewer-card, .hero-dock-item, .capability-card";
+
+      function tickCursor() {
+        cursorRafId = 0;
+        if (!cursorVisible) return;
+
+        auraX += (targetCursorX - auraX) * 0.11;
+        auraY += (targetCursorY - auraY) * 0.11;
+        ringX += (targetCursorX - ringX) * 0.68;
+        ringY += (targetCursorY - ringY) * 0.68;
+
+        cursorAura.style.transform =
+          "translate3d(" + auraX.toFixed(1) + "px, " + auraY.toFixed(1) + "px, 0)";
+        cursorRing.style.transform =
+          "translate3d(" + ringX.toFixed(1) + "px, " + ringY.toFixed(1) + "px, 0)";
+
+        var remaining =
+          Math.abs(targetCursorX - auraX) +
+          Math.abs(targetCursorY - auraY) +
+          Math.abs(targetCursorX - ringX) +
+          Math.abs(targetCursorY - ringY);
+
+        if (remaining > 0.2) {
+          cursorRafId = window.requestAnimationFrame(tickCursor);
+        }
+      }
+
+      function scheduleCursorTick() {
+        if (!cursorRafId && cursorVisible) {
+          cursorRafId = window.requestAnimationFrame(tickCursor);
+        }
+      }
+
+      function showCursorAt(x, y) {
+        targetCursorX = x;
+        targetCursorY = y;
+        if (!cursorVisible) {
+          auraX = x;
+          auraY = y;
+          ringX = x;
+          ringY = y;
+          cursorVisible = true;
+          document.documentElement.classList.add("has-custom-cursor");
+          cursorAura.classList.add("is-visible");
+          cursorRing.classList.add("is-visible");
+        }
+        scheduleCursorTick();
+      }
+
+      function hideCursor() {
+        cursorVisible = false;
+        cursorAura.classList.remove("is-visible");
+        cursorRing.classList.remove("is-visible", "is-button", "is-inspect", "is-pressed");
+      }
+
+      window.addEventListener(
+        "pointermove",
+        function (event) {
+          if (event.pointerType === "touch") return;
+          showCursorAt(event.clientX, event.clientY);
+
+          var target = event.target;
+          var hasClosest = target && typeof target.closest === "function";
+          var isButton = hasClosest && Boolean(target.closest(buttonSelector));
+          var isInspect = !isButton && hasClosest && Boolean(target.closest(inspectSelector));
+
+          cursorRing.classList.toggle("is-button", isButton);
+          cursorRing.classList.toggle("is-inspect", isInspect);
+        },
+        { passive: true }
+      );
+
+      window.addEventListener(
+        "pointerdown",
+        function (event) {
+          if (event.pointerType === "touch") return;
+          showCursorAt(event.clientX, event.clientY);
+          cursorRing.classList.add("is-pressed");
+
+          var pulse = document.createElement("span");
+          pulse.className = "cursor-pulse";
+          pulse.style.left = event.clientX + "px";
+          pulse.style.top = event.clientY + "px";
+          document.body.appendChild(pulse);
+
+          var removePulse = function () {
+            if (pulse.parentNode) pulse.parentNode.removeChild(pulse);
+          };
+          pulse.addEventListener("animationend", removePulse, { once: true });
+          window.setTimeout(removePulse, 620);
+        },
+        { passive: true }
+      );
+
+      window.addEventListener(
+        "pointerup",
+        function () {
+          cursorRing.classList.remove("is-pressed");
+        },
+        { passive: true }
+      );
+
+      document.documentElement.addEventListener("mouseleave", hideCursor);
+      window.addEventListener("blur", hideCursor);
+
+      // Hand off cleanly to native cursor inside embedded 3D iframe
+      document.querySelectorAll("iframe").forEach(function (frame) {
+        frame.addEventListener("mouseenter", function () {
+          hideCursor();
+          document.documentElement.classList.remove("has-custom-cursor");
+        });
+      });
+    }
+
+    // 3D Transparent Glass Buttons & Nav Links: Pointer Tilt, Magnetic Pull & Specular Hotspot
+    var glassButtons = document.querySelectorAll(".btn, .theme-toggle-btn, .nav-link");
+    glassButtons.forEach(function (btn) {
+      btn.addEventListener("pointermove", function (event) {
+        if (event.pointerType === "touch") return;
+        var rect = btn.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        var x = event.clientX - rect.left;
+        var y = event.clientY - rect.top;
+        var nx = (x / rect.width - 0.5) * 2;
+        var ny = (y / rect.height - 0.5) * 2;
+
+        btn.style.setProperty("--btn-mx", x.toFixed(1) + "px");
+        btn.style.setProperty("--btn-my", y.toFixed(1) + "px");
+        btn.style.transform =
+          "perspective(520px) rotateX(" +
+          (-ny * 8).toFixed(2) +
+          "deg) rotateY(" +
+          (nx * 10).toFixed(2) +
+          "deg) translate3d(" +
+          (nx * 4).toFixed(2) +
+          "px, " +
+          (ny * 3 - 2).toFixed(2) +
+          "px, 0)";
+      });
+
+      btn.addEventListener("pointerleave", function () {
+        btn.style.transform = "";
+      });
+    });
+
+    // 3D Transparent Glass Cards (Hero Dock & Capability Cards): Subtle Perspective Tilt
+    var glassCards = document.querySelectorAll(".hero-dock-item, .capability-card");
+    glassCards.forEach(function (card) {
+      card.addEventListener("pointermove", function (event) {
+        if (event.pointerType === "touch") return;
+        var rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        var x = event.clientX - rect.left;
+        var y = event.clientY - rect.top;
+        var nx = (x / rect.width - 0.5) * 2;
+        var ny = (y / rect.height - 0.5) * 2;
+
+        card.style.transform =
+          "perspective(820px) rotateX(" +
+          (-ny * 4.5).toFixed(2) +
+          "deg) rotateY(" +
+          (nx * 5).toFixed(2) +
+          "deg) translate3d(0, -5px, 0)";
+      });
+
+      card.addEventListener("pointerleave", function () {
+        card.style.transform = "";
+      });
+    });
+  }
+
+  // Transparent 3D Glass Button Click Ripple (works across pointer + keyboard)
+  if (!prefersReducedMotion) {
+    document.querySelectorAll(".btn, .theme-toggle-btn, .nav-link").forEach(function (btn) {
+      btn.addEventListener("click", function (event) {
+        var rect = btn.getBoundingClientRect();
+        var isKeyboard = event.clientX === 0 && event.clientY === 0;
+        var x = isKeyboard ? rect.width / 2 : event.clientX - rect.left;
+        var y = isKeyboard ? rect.height / 2 : event.clientY - rect.top;
+
+        var ripple = document.createElement("span");
+        ripple.className = "btn-ripple";
+        ripple.style.left = x.toFixed(1) + "px";
+        ripple.style.top = y.toFixed(1) + "px";
+        btn.appendChild(ripple);
+
+        var cleanupRipple = function () {
+          if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
+        };
+        ripple.addEventListener("animationend", cleanupRipple, { once: true });
+        window.setTimeout(cleanupRipple, 650);
       });
     });
   }
